@@ -1,0 +1,8 @@
+platform :ios, '14.0'
+
+target 'OCPreviewExample' do
+  use_frameworks! :linkage => :static
+
+  # OCPreview — debug only
+  pod 'OCPreview', :path => '../', :configurations => ['Debug']
+end

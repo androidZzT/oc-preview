@@ -1,0 +1,71 @@
+# XcodeGen project specification for OCPreviewExample
+# Install XcodeGen: brew install xcodegen
+# Generate:        cd Example && xcodegen generate
+
+name: OCPreviewExample
+options:
+  bundleIdPrefix: com.ocpreview
+  deploymentTarget:
+    iOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_BITCODE: "NO"
+
+targets:
+
+  # ── Main app ────────────────────────────────────────────────────────────────
+  OCPreviewExample:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: OCPreviewExample
+        excludes: ["**/*.md"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ocpreview.example
+        INFOPLIST_FILE: OCPreviewExample/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        GCC_PREPROCESSOR_DEFINITIONS:
+          - "DEBUG=1"
+          - 'SOURCE_ROOT=\"$(SRCROOT)\"'
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: Foundation.framework
+      - path: ../OCPreview
+        embed: false
+        link: true
+    scheme:
+      testTargets:
+        - OCPreviewTests
+
+  # ── Unit tests ───────────────────────────────────────────────────────────────
+  OCPreviewTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: ../Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ocpreview.tests
+        INFOPLIST_FILE: ""
+        CODE_SIGN_STYLE: Automatic
+        # Include OCPreview sources directly so tests can import headers without
+        # an umbrella framework (avoids a separate static lib target for tests).
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/../OCPreview"
+        GCC_PREPROCESSOR_DEFINITIONS:
+          - "DEBUG=1"
+    dependencies:
+      - target: OCPreviewExample
+      - path: ../OCPreview
+        embed: false
+        link: true

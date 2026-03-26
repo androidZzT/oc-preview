@@ -1,0 +1,38 @@
+# Xcode
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+build/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# CocoaPods
+Pods/
+Example/Pods/
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+Podfile.lock
+
+# Generated Xcode project (regenerate with: cd Example && xcodegen generate)
+Example/*.xcodeproj
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Instruments
+timeline.xctimeline
+*.instruments
+
+# Build artifacts
+*.o
+*.d
+*.hmap
+*.isa
