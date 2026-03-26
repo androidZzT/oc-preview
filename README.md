@@ -1,5 +1,7 @@
 # OCPreview
 
+**English | [中文](README_CN.md)**
+
 > Real-time Objective-C UI preview for iOS — like Android Compose Preview, powered by InjectionIII.
 
 Annotate any `UIViewController` with `// @Preview`, run in the Simulator, make
